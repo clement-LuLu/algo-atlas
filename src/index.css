@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #050507;
+  --bg-charcoal: #0b0b0f;
+  --bg-bone: #f5f4f0;
+  --ink-light: #f5f4f0;
+  --ink-light-muted: #9898a6;
+  --ink-dark: #0a0a0d;
+  --accent-orange: #ff4d00;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: var(--bg-obsidian);
+    color: var(--ink-light);
+    font-family: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    caret-color: var(--accent-orange);
+  }
+
+  ::selection {
+    background-color: var(--accent-orange);
+    color: var(--bg-obsidian);
+  }
+
+  :focus-visible {
+    outline: 1.5px solid var(--accent-orange);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: "Space Grotesk", "Noto Sans SC", sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.font-mono-tech {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 77, 0, 0.35);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 77, 0, 0.8);
+}

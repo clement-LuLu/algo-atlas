@@ -1,0 +1,591 @@
+{
+  "version": 3,
+  "updatedAt": "2026-12-09T07:33:25.469Z",
+  "modules": [
+    {
+      "id": "m_12d190be",
+      "parentId": null,
+      "title": "动态规划",
+      "mantra": "",
+      "code": "",
+      "position": {
+        "x": -50,
+        "y": 1
+      },
+      "createdAt": "2026-12-09T02:07:59.105Z",
+      "updatedAt": "2026-12-09T02:08:04.157Z"
+    },
+    {
+      "id": "m_de954c8c",
+      "parentId": "m_12d190be",
+      "title": "路径问题与组合计数",
+      "mantra": "1,固定分支型\n来源固定,直接赋值\n2.循环试探性\n来源于内循环枚举所有切点可能情况",
+      "code": "",
+      "position": {
+        "x": -159,
+        "y": 25
+      },
+      "createdAt": "2026-12-09T02:20:48.249Z",
+      "updatedAt": "2026-12-09T06:20:53.937Z"
+    },
+    {
+      "id": "m_c16abdde",
+      "parentId": "m_de954c8c",
+      "title": "不同路径",
+      "mantra": "从左上角移动到右下角 的不同路径数量\n(只能向下向右移动)",
+      "code": "#定义dp\ndp[i][j]表示到(i,j)的不同路径\n#转移方程\ndp[i][j] = dp[i-1][j]+dp[i][j-1]\n#初始化\n最左边一列和最上面一行都是1\n#遍历顺序\nfor i in range(1,m):\n    for j in range(1,n):",
+      "position": {
+        "x": -107,
+        "y": -48
+      },
+      "createdAt": "2026-12-09T02:20:48.249Z",
+      "updatedAt": "2026-12-09T05:17:46.316Z"
+    },
+    {
+      "id": "m_6b21925c",
+      "parentId": "m_de954c8c",
+      "title": "不同路径II",
+      "mantra": "路径中出现障碍",
+      "code": "#定义dp\n\n#转移方程\nif grid[i][j] == 1:\n    dp[i][j] = 0\nelse:\n    dp[i][j] = dp[i-1][j]+dp[i][j-1]\n#初始化\n最左列和最上列默认都是 1,但是若出现障碍,则后续为 0\n#遍历顺序",
+      "position": {
+        "x": 108,
+        "y": -48
+      },
+      "createdAt": "2026-12-09T02:20:48.249Z",
+      "updatedAt": "2026-12-09T05:29:19.700Z"
+    },
+    {
+      "id": "m_f898e6f0",
+      "parentId": "m_de954c8c",
+      "title": "整数拆分",
+      "mantra": "把整数 n 分成>=  2 个数,使乘积最大",
+      "code": "#定义dp\ndp[i]表示分i所得的乘积最大值\n#转移方程\ndp[i] = max(dp[i],j*dp[i-j],j*(i-j))\n#初始化\ndp[2] = 1\n#遍历顺序\nfor i in range(3,n+1):\n    for j in range(1,i):",
+      "position": {
+        "x": -107,
+        "y": 48
+      },
+      "createdAt": "2026-12-09T02:20:48.249Z",
+      "updatedAt": "2026-12-09T05:52:20.413Z"
+    },
+    {
+      "id": "m_3b792bdd",
+      "parentId": "m_de954c8c",
+      "title": "不同的二叉搜索树",
+      "mantra": "值为 1~n 的 n 个节点可以组成的二叉树搜索(左子树<根<右子树)\n种类有多少",
+      "code": "#定义dp\ndp[i]i个节点可以组成的BST的种类数\n#转移方程\ndp[i] += dp[j-1]*dp[i-j]\n#初始化\ndp[0] = 1\ndp[1] = 1\n#遍历顺序\nfor i in range(2,n+1):\n    for j in range(1,i+1):",
+      "position": {
+        "x": 108,
+        "y": 48
+      },
+      "createdAt": "2026-12-09T02:20:48.249Z",
+      "updatedAt": "2026-12-09T06:15:02.716Z"
+    },
+    {
+      "id": "m_4dd679d9",
+      "parentId": "m_12d190be",
+      "title": "背包问题",
+      "mantra": "",
+      "code": "",
+      "position": {
+        "x": 188,
+        "y": 106
+      },
+      "createdAt": "2026-12-09T02:20:48.249Z",
+      "updatedAt": "2026-12-09T02:20:48.249Z"
+    },
+    {
+      "id": "m_dddd0afb",
+      "parentId": "m_4dd679d9",
+      "title": "0-1 背包",
+      "mantra": "有一组物品,一个背包(最大容量为 n),给定 weight[],value[],求出不超限的最大价值",
+      "code": "#定义dp\ndp[i][j]考虑前i个物品,背包容量为j的最大价值\n#转移方程\n#放(if 放得下)or不放\nif j>=weight[i-1]:\n    dp[i][j] = max(\n        dp[i-1][j-weight[i-1]]+value[i-1],\n        dp[i-1][j]\n    )\nelse:\n    dp[i][j] = dp[i-1][j]\n#初始化\n最左列 dp[i][0]为0\n最上行 dp[0][j]为0\n#遍历顺序\nfor i range(1,len(nums)+1):\n    for j in range(1,n+1):",
+      "position": {
+        "x": -125,
+        "y": 0
+      },
+      "createdAt": "2026-12-09T02:20:48.249Z",
+      "updatedAt": "2026-12-09T06:38:50.855Z"
+    },
+    {
+      "id": "m_2eff705c",
+      "parentId": "m_dddd0afb",
+      "title": "分割等和子集",
+      "mantra": "数组 nums,求知否可以分为和相同的 两个子集",
+      "code": "nums 中是否存在和为 target=sum//2 的和\n转化为 0/1 背包.value=weight\n#定义dp\ndp[i][j]表示前i个num,最大容量为j的最大的容量\n若找到dp[i][target] == target\nreturn dp[len(nums)][target] == target\n#转移方程\nif j>=nums[i-1]\n    dp[i][j] = max(\n        dp[i-1][j-nums[i-1]]+nums[i-1],\n        dp[i-1][j]\n    )\nelse:\n    dp[i][j] = dp[i-1][j]\n#初始化\n最左列,最上行为0\n#遍历顺序\nfor i in range(1,len(nums)+1):\n    for j in range(1,target+1):",
+      "position": {
+        "x": 0,
+        "y": -48
+      },
+      "createdAt": "2026-12-09T02:20:48.249Z",
+      "updatedAt": "2026-12-09T07:33:25.467Z"
+    },
+    {
+      "id": "m_4e96ed4a",
+      "parentId": "m_dddd0afb",
+      "title": "最后一块石头的重量II",
+      "mantra": "",
+      "code": "#定义dp\n\n#转移方程\n\n#初始化\n\n#遍历顺序",
+      "position": {
+        "x": 215,
+        "y": -48
+      },
+      "createdAt": "2026-12-09T02:20:48.249Z",
+      "updatedAt": "2026-12-09T05:18:11.812Z"
+    },
+    {
+      "id": "m_9a3491da",
+      "parentId": "m_dddd0afb",
+      "title": "目标和",
+      "mantra": "",
+      "code": "#定义dp\n\n#转移方程\n\n#初始化\n\n#遍历顺序",
+      "position": {
+        "x": -107,
+        "y": 48
+      },
+      "createdAt": "2026-12-09T02:20:48.249Z",
+      "updatedAt": "2026-12-09T05:18:11.812Z"
+    },
+    {
+      "id": "m_c14e5a93",
+      "parentId": "m_dddd0afb",
+      "title": "一和零",
+      "mantra": "",
+      "code": "#定义dp\n\n#转移方程\n\n#初始化\n\n#遍历顺序",
+      "position": {
+        "x": 108,
+        "y": 48
+      },
+      "createdAt": "2026-12-09T02:20:48.249Z",
+      "updatedAt": "2026-12-09T05:18:11.812Z"
+    },
+    {
+      "id": "m_2ab91983",
+      "parentId": "m_4dd679d9",
+      "title": "完全背包与背包进阶",
+      "mantra": "",
+      "code": "#定义dp\n\n#转移方程\n\n#初始化\n\n#遍历顺序",
+      "position": {
+        "x": 125,
+        "y": 0
+      },
+      "createdAt": "2026-12-09T02:20:48.249Z",
+      "updatedAt": "2026-12-09T05:18:11.812Z"
+    },
+    {
+      "id": "m_af3de652",
+      "parentId": "m_2ab91983",
+      "title": "零钱兑换II",
+      "mantra": "",
+      "code": "#定义dp\n\n#转移方程\n\n#初始化\n\n#遍历顺序",
+      "position": {
+        "x": -215,
+        "y": -48
+      },
+      "createdAt": "2026-12-09T02:20:48.249Z",
+      "updatedAt": "2026-12-09T05:18:11.812Z"
+    },
+    {
+      "id": "m_586e0a2f",
+      "parentId": "m_2ab91983",
+      "title": "组合总和IV",
+      "mantra": "",
+      "code": "#定义dp\n\n#转移方程\n\n#初始化\n\n#遍历顺序",
+      "position": {
+        "x": 0,
+        "y": -48
+      },
+      "createdAt": "2026-12-09T02:20:48.249Z",
+      "updatedAt": "2026-12-09T05:18:11.812Z"
+    },
+    {
+      "id": "m_321f6aca",
+      "parentId": "m_2ab91983",
+      "title": "爬楼梯（进阶版）",
+      "mantra": "",
+      "code": "#定义dp\n\n#转移方程\n\n#初始化\n\n#遍历顺序",
+      "position": {
+        "x": 215,
+        "y": -48
+      },
+      "createdAt": "2026-12-09T02:20:48.249Z",
+      "updatedAt": "2026-12-09T05:18:11.812Z"
+    },
+    {
+      "id": "m_70be890e",
+      "parentId": "m_2ab91983",
+      "title": "零钱兑换",
+      "mantra": "",
+      "code": "#定义dp\n\n#转移方程\n\n#初始化\n\n#遍历顺序",
+      "position": {
+        "x": -215,
+        "y": 48
+      },
+      "createdAt": "2026-12-09T02:20:48.249Z",
+      "updatedAt": "2026-12-09T05:18:11.812Z"
+    },
+    {
+      "id": "m_654a3e42",
+      "parentId": "m_2ab91983",
+      "title": "完全平方数",
+      "mantra": "",
+      "code": "#定义dp\n\n#转移方程\n\n#初始化\n\n#遍历顺序",
+      "position": {
+        "x": 0,
+        "y": 48
+      },
+      "createdAt": "2026-12-09T02:20:48.249Z",
+      "updatedAt": "2026-12-09T05:18:11.812Z"
+    },
+    {
+      "id": "m_3c4655f3",
+      "parentId": "m_2ab91983",
+      "title": "单词拆分",
+      "mantra": "",
+      "code": "#定义dp\n\n#转移方程\n\n#初始化\n\n#遍历顺序",
+      "position": {
+        "x": 215,
+        "y": 48
+      },
+      "createdAt": "2026-12-09T02:20:48.249Z",
+      "updatedAt": "2026-12-09T05:18:11.812Z"
+    },
+    {
+      "id": "m_ff7e5b7d",
+      "parentId": "m_12d190be",
+      "title": "打家劫舍",
+      "mantra": "",
+      "code": "",
+      "position": {
+        "x": 33,
+        "y": -135
+      },
+      "createdAt": "2026-12-09T02:20:48.249Z",
+      "updatedAt": "2026-12-09T02:20:48.249Z"
+    },
+    {
+      "id": "m_89182f13",
+      "parentId": "m_ff7e5b7d",
+      "title": "打家劫舍",
+      "mantra": "",
+      "code": "#定义dp\n\n#转移方程\n\n#初始化\n\n#遍历顺序",
+      "position": {
+        "x": -61,
+        "y": -38
+      },
+      "createdAt": "2026-12-09T02:20:48.249Z",
+      "updatedAt": "2026-12-09T05:18:11.812Z"
+    },
+    {
+      "id": "m_e89ccca5",
+      "parentId": "m_ff7e5b7d",
+      "title": "打家劫舍II",
+      "mantra": "",
+      "code": "#定义dp\n\n#转移方程\n\n#初始化\n\n#遍历顺序",
+      "position": {
+        "x": 48,
+        "y": -39
+      },
+      "createdAt": "2026-12-09T02:20:48.249Z",
+      "updatedAt": "2026-12-09T05:18:11.812Z"
+    },
+    {
+      "id": "m_d6058775",
+      "parentId": "m_ff7e5b7d",
+      "title": "打家劫舍III",
+      "mantra": "",
+      "code": "#定义dp\n\n#转移方程\n\n#初始化\n\n#遍历顺序",
+      "position": {
+        "x": -10,
+        "y": 70
+      },
+      "createdAt": "2026-12-09T02:20:48.249Z",
+      "updatedAt": "2026-12-09T05:18:11.812Z"
+    },
+    {
+      "id": "m_a26c4c93",
+      "parentId": "m_12d190be",
+      "title": "股票买卖",
+      "mantra": "",
+      "code": "",
+      "position": {
+        "x": 100,
+        "y": -8
+      },
+      "createdAt": "2026-12-09T02:20:48.249Z",
+      "updatedAt": "2026-12-09T02:20:48.249Z"
+    },
+    {
+      "id": "m_a0e0e8ed",
+      "parentId": "m_a26c4c93",
+      "title": "买卖股票的最佳时机",
+      "mantra": "",
+      "code": "#定义dp\n\n#转移方程\n\n#初始化\n\n#遍历顺序",
+      "position": {
+        "x": -215,
+        "y": -48
+      },
+      "createdAt": "2026-12-09T02:20:48.249Z",
+      "updatedAt": "2026-12-09T05:18:11.812Z"
+    },
+    {
+      "id": "m_c8e14b27",
+      "parentId": "m_a26c4c93",
+      "title": "买卖股票的最佳时机II",
+      "mantra": "",
+      "code": "#定义dp\n\n#转移方程\n\n#初始化\n\n#遍历顺序",
+      "position": {
+        "x": 0,
+        "y": -48
+      },
+      "createdAt": "2026-12-09T02:20:48.249Z",
+      "updatedAt": "2026-12-09T05:18:11.812Z"
+    },
+    {
+      "id": "m_95ab26d8",
+      "parentId": "m_a26c4c93",
+      "title": "买卖股票的最佳时机III",
+      "mantra": "",
+      "code": "#定义dp\n\n#转移方程\n\n#初始化\n\n#遍历顺序",
+      "position": {
+        "x": 215,
+        "y": -48
+      },
+      "createdAt": "2026-12-09T02:20:48.249Z",
+      "updatedAt": "2026-12-09T05:18:11.812Z"
+    },
+    {
+      "id": "m_38efa673",
+      "parentId": "m_a26c4c93",
+      "title": "买卖股票的最佳时机IV",
+      "mantra": "",
+      "code": "#定义dp\n\n#转移方程\n\n#初始化\n\n#遍历顺序",
+      "position": {
+        "x": -215,
+        "y": 48
+      },
+      "createdAt": "2026-12-09T02:20:48.249Z",
+      "updatedAt": "2026-12-09T05:18:11.812Z"
+    },
+    {
+      "id": "m_bbcc293b",
+      "parentId": "m_a26c4c93",
+      "title": "最佳买卖股票时机含冷冻期",
+      "mantra": "",
+      "code": "#定义dp\n\n#转移方程\n\n#初始化\n\n#遍历顺序",
+      "position": {
+        "x": 0,
+        "y": 48
+      },
+      "createdAt": "2026-12-09T02:20:48.249Z",
+      "updatedAt": "2026-12-09T05:18:11.812Z"
+    },
+    {
+      "id": "m_00c44c2a",
+      "parentId": "m_a26c4c93",
+      "title": "买卖股票的最佳时机含手续费",
+      "mantra": "",
+      "code": "#定义dp\n\n#转移方程\n\n#初始化\n\n#遍历顺序",
+      "position": {
+        "x": 215,
+        "y": 48
+      },
+      "createdAt": "2026-12-09T02:20:48.249Z",
+      "updatedAt": "2026-12-09T05:18:11.812Z"
+    },
+    {
+      "id": "m_faf0903d",
+      "parentId": "m_12d190be",
+      "title": "子序列与序列",
+      "mantra": "",
+      "code": "",
+      "position": {
+        "x": -99,
+        "y": -121
+      },
+      "createdAt": "2026-12-09T02:20:48.249Z",
+      "updatedAt": "2026-12-09T02:20:48.249Z"
+    },
+    {
+      "id": "m_b79dc2ad",
+      "parentId": "m_faf0903d",
+      "title": "最长上升子序列",
+      "mantra": "",
+      "code": "#定义dp\n\n#转移方程\n\n#初始化\n\n#遍历顺序",
+      "position": {
+        "x": -215,
+        "y": -96
+      },
+      "createdAt": "2026-12-09T02:20:48.249Z",
+      "updatedAt": "2026-12-09T05:18:11.812Z"
+    },
+    {
+      "id": "m_7d88f160",
+      "parentId": "m_faf0903d",
+      "title": "最长连续递增序列",
+      "mantra": "",
+      "code": "#定义dp\n\n#转移方程\n\n#初始化\n\n#遍历顺序",
+      "position": {
+        "x": 0,
+        "y": -96
+      },
+      "createdAt": "2026-12-09T02:20:48.249Z",
+      "updatedAt": "2026-12-09T05:18:11.812Z"
+    },
+    {
+      "id": "m_1c4d8b0d",
+      "parentId": "m_faf0903d",
+      "title": "最长重复子数组",
+      "mantra": "",
+      "code": "#定义dp\n\n#转移方程\n\n#初始化\n\n#遍历顺序",
+      "position": {
+        "x": 215,
+        "y": -96
+      },
+      "createdAt": "2026-12-09T02:20:48.249Z",
+      "updatedAt": "2026-12-09T05:18:11.812Z"
+    },
+    {
+      "id": "m_305ca197",
+      "parentId": "m_faf0903d",
+      "title": "最长公共子序列",
+      "mantra": "",
+      "code": "#定义dp\n\n#转移方程\n\n#初始化\n\n#遍历顺序",
+      "position": {
+        "x": -215,
+        "y": 0
+      },
+      "createdAt": "2026-12-09T02:20:48.249Z",
+      "updatedAt": "2026-12-09T05:18:11.812Z"
+    },
+    {
+      "id": "m_8b639dbb",
+      "parentId": "m_faf0903d",
+      "title": "不相交的线",
+      "mantra": "",
+      "code": "#定义dp\n\n#转移方程\n\n#初始化\n\n#遍历顺序",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "createdAt": "2026-12-09T02:20:48.249Z",
+      "updatedAt": "2026-12-09T05:18:11.812Z"
+    },
+    {
+      "id": "m_019212f5",
+      "parentId": "m_faf0903d",
+      "title": "最大子序和",
+      "mantra": "",
+      "code": "#定义dp\n\n#转移方程\n\n#初始化\n\n#遍历顺序",
+      "position": {
+        "x": 215,
+        "y": 0
+      },
+      "createdAt": "2026-12-09T02:20:48.249Z",
+      "updatedAt": "2026-12-09T05:18:11.812Z"
+    },
+    {
+      "id": "m_602044e9",
+      "parentId": "m_faf0903d",
+      "title": "判断子序列",
+      "mantra": "",
+      "code": "#定义dp\n\n#转移方程\n\n#初始化\n\n#遍历顺序",
+      "position": {
+        "x": -107,
+        "y": 96
+      },
+      "createdAt": "2026-12-09T02:20:48.249Z",
+      "updatedAt": "2026-12-09T05:18:11.812Z"
+    },
+    {
+      "id": "m_fac169c8",
+      "parentId": "m_faf0903d",
+      "title": "不同的子序列",
+      "mantra": "",
+      "code": "#定义dp\n\n#转移方程\n\n#初始化\n\n#遍历顺序",
+      "position": {
+        "x": 108,
+        "y": 96
+      },
+      "createdAt": "2026-12-09T02:20:48.249Z",
+      "updatedAt": "2026-12-09T05:18:11.812Z"
+    },
+    {
+      "id": "m_8748553b",
+      "parentId": "m_12d190be",
+      "title": "编辑距离",
+      "mantra": "",
+      "code": "",
+      "position": {
+        "x": -22,
+        "y": -3
+      },
+      "createdAt": "2026-12-09T02:20:48.249Z",
+      "updatedAt": "2026-12-09T02:20:48.249Z"
+    },
+    {
+      "id": "m_119268e9",
+      "parentId": "m_8748553b",
+      "title": "两个字符串的删除操作",
+      "mantra": "",
+      "code": "#定义dp\n\n#转移方程\n\n#初始化\n\n#遍历顺序",
+      "position": {
+        "x": -125,
+        "y": 0
+      },
+      "createdAt": "2026-12-09T02:20:48.249Z",
+      "updatedAt": "2026-12-09T05:18:11.812Z"
+    },
+    {
+      "id": "m_aad784f6",
+      "parentId": "m_8748553b",
+      "title": "编辑距离",
+      "mantra": "",
+      "code": "#定义dp\n\n#转移方程\n\n#初始化\n\n#遍历顺序",
+      "position": {
+        "x": 125,
+        "y": 0
+      },
+      "createdAt": "2026-12-09T02:20:48.249Z",
+      "updatedAt": "2026-12-09T05:18:11.812Z"
+    },
+    {
+      "id": "m_0f8c03b1",
+      "parentId": "m_12d190be",
+      "title": "回文串",
+      "mantra": "",
+      "code": "",
+      "position": {
+        "x": -36,
+        "y": 138
+      },
+      "createdAt": "2026-12-09T02:20:48.249Z",
+      "updatedAt": "2026-12-09T02:20:48.249Z"
+    },
+    {
+      "id": "m_e5152c55",
+      "parentId": "m_0f8c03b1",
+      "title": "回文子串",
+      "mantra": "",
+      "code": "#定义dp\n\n#转移方程\n\n#初始化\n\n#遍历顺序",
+      "position": {
+        "x": -125,
+        "y": 0
+      },
+      "createdAt": "2026-12-09T02:20:48.249Z",
+      "updatedAt": "2026-12-09T05:18:11.812Z"
+    },
+    {
+      "id": "m_f1c8c02f",
+      "parentId": "m_0f8c03b1",
+      "title": "最长回文子序列",
+      "mantra": "",
+      "code": "#定义dp\n\n#转移方程\n\n#初始化\n\n#遍历顺序",
+      "position": {
+        "x": 125,
+        "y": 0
+      },
+      "createdAt": "2026-12-09T02:20:48.249Z",
+      "updatedAt": "2026-12-09T05:18:11.812Z"
+    }
+  ]
+}
